@@ -334,6 +334,8 @@ an assertion or silently substitute another engine.
 
 ## 7. OPEN DECISIONS
 
+All eight were answered by the owner on 2026-12-26 (E1–E8 in [DECISIONS.md](DECISIONS.md)); each matches the recommendation below.
+
 Ask the owner one question at a time; recommendations are not approvals.
 
 1. What final repository/product name should replace `datopsis-engine`?
