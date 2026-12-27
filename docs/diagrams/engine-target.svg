@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="600" viewBox="0 0 1060 600" role="img" aria-labelledby="title desc">
+  <title id="title">Proposed Datopsis engine architecture</title>
+  <desc id="desc">Clients enter an authenticated DataFusion engine. datopsis-authz supplies policy decisions. Catalog requests pass through the datopsis-authz gateway to Lakekeeper. Only the enforcing engine receives table-scoped temporary storage credentials. Governed reads remain on Trino until qualification.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#42566c"/></marker></defs>
+  <rect width="1060" height="600" fill="#f4f7fb"/>
+  <g font-family="sans-serif" fill="#172b40">
+    <text x="30" y="36" font-size="23" font-weight="bold">Proposed target — qualification required</text>
+    <g fill="#fff" stroke="#526b88" stroke-width="2">
+      <rect x="30" y="75" width="235" height="95" rx="8"/>
+      <rect x="355" y="75" width="325" height="210" rx="8"/>
+      <rect x="770" y="75" width="260" height="95" rx="8"/>
+      <rect x="355" y="350" width="325" height="80" rx="8"/>
+      <rect x="770" y="350" width="260" height="80" rx="8"/>
+      <rect x="355" y="490" width="325" height="80" rx="8"/>
+      <rect x="770" y="210" width="260" height="75" rx="8"/>
+    </g>
+    <g font-size="16">
+      <text x="48" y="106">Clients / OIDC identity</text><text x="48" y="134">Flight SQL / HTTP / PG?</text>
+      <text x="375" y="106" font-weight="bold">Own Rust / DataFusion service</text>
+      <text x="375" y="137">JWT + tenant-bound sessions</text><text x="375" y="165">Authorized plans: filters + masks</text>
+      <text x="375" y="193">Quotas / cancel / expiry / recovery</text><text x="375" y="221">No public raw executor or S3 paths</text>
+      <text x="375" y="253">Temporary credentials stay internal</text>
+      <text x="790" y="106" font-weight="bold">datopsis-authz</text><text x="790" y="134">Cedar / live grants / groups</text>
+      <text x="790" y="241">Durable append-only audit</text><text x="790" y="266">Decision + query correlation</text>
+      <text x="375" y="382">datopsis-authz catalog gateway</text><text x="375" y="410">Classification + vending boundary</text>
+      <text x="790" y="382">Lakekeeper REST catalog</text><text x="790" y="410">Private upstream / STS vending</text>
+      <text x="375" y="522">SeaweedFS S3 + STS</text><text x="375" y="550">Table + operation scoped sessions</text>
+    </g>
+    <g stroke="#42566c" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M265 120 H350"/><path d="M680 120 H765"/><path d="M900 170 V205"/>
+      <path d="M515 285 V345"/><path d="M680 390 H765"/><path d="M355 245 H320 V530 H350"/>
+      <path d="M1020 430 V530 H685"/>
+    </g>
+    <g font-size="14">
+      <text x="281" y="104">TLS</text><text x="689" y="104">Decisions</text>
+      <text x="530" y="321">Catalog via gateway</text><text x="220" y="466">Scoped S3 I/O</text>
+      <text x="805" y="505">STS session issuance</text>
+      <text x="30" y="350">Self-hosted first.</text><text x="30" y="376">Managed operation later.</text>
+      <text x="30" y="410">TLS 1.3 / named profiles</text><text x="30" y="436">Hybrid PQ preferred</text>
+      <text x="710" y="565">Later: own REST catalog + OpenLineage</text>
+      <text x="30" y="585">Governed reads stay Trino-only until enforcement qualifies. No direct protected-table credentials for users.</text>
+    </g>
+  </g>
+</svg>
